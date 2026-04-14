@@ -1,8 +1,8 @@
 {
-    "name":"reactphp-x/mysql-pool",
+    "name":"wencagh/mysql-pool",
     "require": {
         "react/async": "^4.1",
-        "reactphp-x/pool": "^2.0@dev",
+        "wencagh/pool": "^2.0.1",
         "react/mysql": "^0.7@dev"
     },
     "autoload": {
