@@ -5,11 +5,12 @@ namespace ReactphpX\MySQL;
 
 use React\Mysql\MysqlClient;
 use React\EventLoop\Loop;
+use React\Promise\PromiseInterface;
 use ReactphpX\Pool\AbstractConnectionPool;
 
-final class Pool extends AbstractConnectionPool implements TranactionInterface
+final class Pool extends AbstractConnectionPool implements TransactionInterface
 {
-    protected function createConnection()
+    protected function createConnection(): MysqlClient
     {
         $connection = new MysqlClient($this->uri);
         // $connection = (new \React\MySQL\Factory())->createLazyConnection($this->uri);
@@ -23,7 +24,7 @@ final class Pool extends AbstractConnectionPool implements TranactionInterface
         return $connection;
     }
 
-    public function query(string $sql, array $params = [])
+    public function query(string $sql, array $params = []): PromiseInterface
     {
         return $this->getConnection()->then(function ($connection) use ($sql, $params) {
             return $connection->query($sql, $params)->then(function ($result) use ($connection) {
@@ -60,7 +61,7 @@ final class Pool extends AbstractConnectionPool implements TranactionInterface
 
         return \React\Promise\Stream\unwrapReadable($p);
     }
-    public function transaction(callable $callable)
+    public function transaction(callable $callable): PromiseInterface
     {
         return $this->getConnection()->then(function ($connection) use ($callable) {
             return $connection->query('BEGIN')->then(function () use ($connection, $callable) {

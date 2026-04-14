@@ -2,7 +2,7 @@
 
 namespace ReactphpX\MySQL;
 
-interface TranactionInterface
+interface TransactionInterface
 {
     public function transaction(callable $callable);
    
